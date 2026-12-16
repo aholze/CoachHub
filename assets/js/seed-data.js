@@ -254,16 +254,6 @@ window.HRD_DEFAULT_DOCS = [
     ]
   }
 ];
-```[cite: 1, 2, 3, 4, 5]
-
-### Sådan får du dem til at slå igennem
-
-* **Gem `seed-data.js` på GitHub:** Tryk **Commit changes**, og vent ca. 1 minut på, at GitHub Pages bygger den nye version.
-* **Hvis du bruger Supabase:** Tøm de gamle rækker i `documents`-tabellen i Supabase og genindlæs CoachHub som admin, så de seks nye dokumenter bliver indlæst fra `HRD_DEFAULT_DOCS`.
-* **Hvis du kører lokalt:** Slet `hrd_hub_docs_v1` i browserens `localStorage` og genindlæs siden.
-
-Når du har lagt det ind og genindlæst, kan du klikke **Læs dokument** på hvert af de seks dokumenter og se, om det passer til det, du vil have på siden. Sig endelig til, når du retter i nogen af filerne på Drevet senere, så opdaterer vi teksten på CoachHub derefter.
-
 
 
 window.HRD_SEED_TRAININGS = [

@@ -122,7 +122,18 @@
     initLocalSeedIfEmpty();
     state.coaches = JSON.parse(localStorage.getItem(STORAGE_KEYS.COACHES) || "[]");
     state.trainings = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRAININGS) || "[]");
-    state.docs = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS) || "[]");
+    const defaultMap = new Map((window.HRD_DEFAULT_DOCS || []).map((d) => [d.id, d]));
+    const loadedDocs = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS) || "[]");
+    state.docs = loadedDocs.map((row) => {
+      const fallback = defaultMap.get(row.id) || {};
+      return {
+        ...fallback,
+        ...row,
+        sections: Array.isArray(row.sections) && row.sections.length > 0
+          ? row.sections
+          : (fallback.sections || [])
+      };
+    });
     state.profiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || "[]");
   }
 
@@ -155,7 +166,6 @@
       return;
     }
 
-    // Supabase mode
     state.coaches = window.HRD_DEFAULT_COACHES || [];
     const { data } = await sb.auth.getSession();
     if (data && data.session && data.session.user) {
@@ -189,7 +199,6 @@
       return;
     }
 
-    // Load trainings, docs, and (if admin) profiles
     const [trRes, docRes, profRes] = await Promise.all([
       sb.from("trainings").select("*").order("date", { ascending: true }),
       sb.from("documents").select("*").order("code", { ascending: true }),
@@ -199,13 +208,22 @@
     if (trRes.data && trRes.data.length > 0) {
       state.trainings = trRes.data;
     } else if (profile.role === "admin" && window.HRD_SEED_TRAININGS) {
-      // Auto-seed initial 2026-2029 calendar on first admin login
       await sb.from("trainings").upsert(window.HRD_SEED_TRAININGS);
       state.trainings = [...window.HRD_SEED_TRAININGS];
     }
 
     if (docRes.data && docRes.data.length > 0) {
-      state.docs = docRes.data;
+      const defaultMap = new Map((window.HRD_DEFAULT_DOCS || []).map((d) => [d.id, d]));
+      state.docs = docRes.data.map((row) => {
+        const fallback = defaultMap.get(row.id) || {};
+        return {
+          ...fallback,
+          ...row,
+          sections: Array.isArray(row.sections) && row.sections.length > 0
+            ? row.sections
+            : (fallback.sections || [])
+        };
+      });
     } else if (profile.role === "admin" && window.HRD_DEFAULT_DOCS) {
       await sb.from("documents").upsert(window.HRD_DEFAULT_DOCS);
       state.docs = [...window.HRD_DEFAULT_DOCS];
@@ -384,6 +402,16 @@
     renderCurrentView();
   }
 
+  function parseNotesToSections(rawNotes) {
+    const lines = String(rawNotes || "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (lines.length === 0) return [];
+    const bullets = lines.map((l) => l.replace(/^[-*•]\s*/, ""));
+    return [{ heading: "Indhold", bullets }];
+  }
+
   async function addDocument(docPayload) {
     const doc = {
       id: "doc-" + Date.now(),
@@ -393,13 +421,23 @@
       category: docPayload.category || "Organisation",
       summary: docPayload.summary || "",
       url: docPayload.url || "",
-      updated: "Dec 2026"
+      updated: "Dec 2026",
+      sections: docPayload.sections || []
     };
     state.docs.unshift(doc);
     if (state.mode === "local") {
       saveLocalDocs();
     } else {
-      await sb.from("documents").insert(doc);
+      await sb.from("documents").insert({
+        id: doc.id,
+        code: doc.code,
+        version: doc.version,
+        title: doc.title,
+        category: doc.category,
+        summary: doc.summary,
+        url: doc.url,
+        updated: doc.updated
+      });
     }
     showToast("Dokument tilføjet til arkivet");
     renderCurrentView();
@@ -411,7 +449,6 @@
     const authEl = document.getElementById("auth-screen");
     authEl.classList.remove("hidden");
 
-    // If user is logged in but pending/rejected
     if (state.currentUser && (state.currentUser.role === "pending" || state.currentUser.role === "rejected")) {
       const isRejected = state.currentUser.role === "rejected";
       authEl.innerHTML = `
@@ -600,14 +637,12 @@
       }
     });
 
-    // Next upcoming training from today (or first in selected year)
     const todayIso = new Date().toISOString().slice(0, 10);
     const nextTraining =
       state.trainings.find((t) => t.date >= todayIso && !t.is_holiday) ||
       activeTrainings[0] ||
       yearTrainings[0];
 
-    // Yearly coach stats (strictly scoped to state.selectedYear!)
     let totalKommer = 0, totalMaaske = 0, totalAfbud = 0;
     const coachRows = state.coaches.map((c) => {
       let k = 0, m = 0, a = 0;
@@ -1048,7 +1083,7 @@
       if (state.docCategory !== "Alle" && d.category !== state.docCategory) return false;
       if (
         state.docSearch &&
-        !`${d.code} ${d.title} ${d.summary}`.toLowerCase().includes(state.docSearch.toLowerCase())
+        !`${d.code || ""} ${d.title} ${d.summary}`.toLowerCase().includes(state.docSearch.toLowerCase())
       ) {
         return false;
       }
@@ -1059,7 +1094,7 @@
       <div class="topbar">
         <div>
           <h1>Trænerdokumenter & Playbooks</h1>
-          <p>Internt dokumentarkiv — kun synligt for godkendte trænere</p>
+          <p>Internt dokumentarkiv — åbner direkte i CoachHub for godkendte trænere</p>
         </div>
         <div class="controls-row">
           <input class="input" style="width:220px" id="doc-search" placeholder="Søg i dokumenter..." value="${escapeHtml(state.docSearch)}" />
@@ -1076,20 +1111,24 @@
             (d) => `
             <div class="card doc-card">
               <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                  <span style="font-size:12px;font-weight:800;color:var(--primary)">${escapeHtml(d.code)} · ${escapeHtml(d.version)}</span>
+                <div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px">
                   <span class="pill pill-FERIE">${escapeHtml(d.category)}</span>
                 </div>
                 <h3 style="margin:0 0 6px;font-size:17px">${escapeHtml(d.title)}</h3>
                 <p style="margin:0;font-size:13px;color:var(--text-muted)">${escapeHtml(d.summary)}</p>
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--border)">
                 <span style="font-size:12px;color:var(--text-muted)">Opdateret: ${escapeHtml(d.updated)}</span>
-                ${
-                  d.url
-                    ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Åbn dokument ↗</a>`
-                    : `<span style="font-size:12px;color:var(--text-muted)">Intet Drev-link tilføjet endnu</span>`
-                }
+                <div style="display:flex;gap:8px;align-items:center">
+                  <button type="button" class="btn btn-sm btn-primary btn-read-doc" data-doc-id="${escapeHtml(d.id)}">
+                    Læs dokument
+                  </button>
+                  ${
+                    d.url
+                      ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Ekstern fil ↗</a>`
+                      : ""
+                  }
+                </div>
               </div>
             </div>`
           )
@@ -1105,6 +1144,9 @@
       state.docCategory = e.target.value;
       renderCurrentView();
     };
+    container.querySelectorAll(".btn-read-doc").forEach((btn) => {
+      btn.onclick = () => openDocumentModal(btn.dataset.docId);
+    });
     const addDocBtn = document.getElementById("btn-add-doc");
     if (addDocBtn) {
       addDocBtn.onclick = () => openNewDocModal();
@@ -1239,6 +1281,69 @@
   }
 
   // ==================== MODALS & EXPORT ====================
+  function openDocumentModal(docId) {
+    const doc = state.docs.find((d) => d.id === docId);
+    if (!doc) return;
+    const root = document.getElementById("modal-root");
+
+    const sections = Array.isArray(doc.sections) && doc.sections.length > 0
+      ? doc.sections
+      : [{ heading: "Oversigt", body: doc.summary || "Intet indhold tilføjet endnu." }];
+
+    const sectionsHtml = sections
+      .map(
+        (sec) => `
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+          <h4 style="margin:0 0 8px;font-size:15px">${escapeHtml(sec.heading || "")}</h4>
+          ${sec.body ? `<p style="margin:0 0 8px;font-size:14px;line-height:1.55">${escapeHtml(sec.body)}</p>` : ""}
+          ${
+            Array.isArray(sec.bullets) && sec.bullets.length > 0
+              ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.55">
+                  ${sec.bullets.map((b) => `<li style="margin-bottom:6px">${escapeHtml(b)}</li>`).join("")}
+                 </ul>`
+              : ""
+          }
+        </div>`
+      )
+      .join("");
+
+    root.innerHTML = `
+      <div class="modal-backdrop" id="doc-viewer-backdrop">
+        <div class="modal-card" style="max-width:680px;max-height:85vh;overflow-y:auto">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+                <span class="pill pill-FERIE">${escapeHtml(doc.category)}</span>
+                <span style="font-size:12px;color:var(--text-muted)">Opdateret: ${escapeHtml(doc.updated)}</span>
+              </div>
+              <h3 style="margin:0;font-size:20px">${escapeHtml(doc.title)}</h3>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-close-doc-viewer">Luk</button>
+          </div>
+
+          ${doc.summary ? `<p style="margin:12px 0 0;font-size:14px;color:var(--text-muted)">${escapeHtml(doc.summary)}</p>` : ""}
+          ${sectionsHtml}
+
+          <div class="controls-row" style="justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+            ${
+              doc.url
+                ? `<a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Åbn eksternt link ↗</a>`
+                : ""
+            }
+            <button type="button" class="btn btn-primary btn-sm" id="btn-done-doc-viewer">Luk visning</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const closeModal = () => (root.innerHTML = "");
+    document.getElementById("btn-close-doc-viewer").onclick = closeModal;
+    document.getElementById("btn-done-doc-viewer").onclick = closeModal;
+    document.getElementById("doc-viewer-backdrop").onclick = (e) => {
+      if (e.target.id === "doc-viewer-backdrop") closeModal();
+    };
+  }
+
   function openNewTrainingModal() {
     const root = document.getElementById("modal-root");
     root.innerHTML = `
@@ -1294,10 +1399,6 @@
           <h3 style="margin-top:0">Tilføj trænerdokument</h3>
           <form id="new-doc-form">
             <div class="form-group">
-              <label>Dokument-ID & Version</label>
-              <input class="input" type="text" id="ndoc-code" required placeholder="F.eks. DOC-035" />
-            </div>
-            <div class="form-group">
               <label>Titel</label>
               <input class="input" type="text" id="ndoc-title" required placeholder="F.eks. U17 / Senior Drill Katalog" />
             </div>
@@ -1311,12 +1412,16 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Beskrivelse</label>
+              <label>Kort beskrivelse</label>
               <textarea class="textarea" id="ndoc-sum" rows="2" placeholder="Kort beskrivelse af dokumentet..."></textarea>
             </div>
             <div class="form-group">
-              <label>Link til Google Drev / PDF (valgfrit)</label>
-              <input class="input" type="url" id="ndoc-url" placeholder="https://docs.google.com/..." />
+              <label>Punkter / brødtekst til visning i appen (én linje pr. punkt)</label>
+              <textarea class="textarea" id="ndoc-notes" rows="4" placeholder="Skriv hvert punkt eller afsnit på sin egen linje..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Eksternt link (valgfrit)</label>
+              <input class="input" type="url" id="ndoc-url" placeholder="https://..." />
             </div>
             <div class="controls-row" style="justify-content:flex-end;margin-top:16px">
               <button type="button" class="btn" id="btn-cancel-doc">Annuller</button>
@@ -1330,10 +1435,10 @@
     document.getElementById("new-doc-form").onsubmit = (e) => {
       e.preventDefault();
       addDocument({
-        code: document.getElementById("ndoc-code").value,
         title: document.getElementById("ndoc-title").value,
         category: document.getElementById("ndoc-cat").value,
         summary: document.getElementById("ndoc-sum").value,
+        sections: parseNotesToSections(document.getElementById("ndoc-notes").value),
         url: document.getElementById("ndoc-url").value
       });
       root.innerHTML = "";
@@ -1356,7 +1461,7 @@
       ];
       lines.push(cols.join(";"));
     });
-  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

@@ -10,117 +10,260 @@ window.HRD_DEFAULT_COACHES = [
 
 window.HRD_DEFAULT_DOCS = [
   {
-    id: "traenerorganisation",
-    title: "Trænerorganisation, ansvarsområder og samarbejde",
-    category: "Organisation",
-    summary: "Rollefordeling for Head Coach, OC, DC, Assistant HC og positionstrænere i Holbæk Red Devils.",
-    url: "",
-    updated: "Dec 2026",
-    sections: [
-      {
-        heading: "Formål og struktur",
-        body: "Klar ansvarsfordeling sikrer, at træningen på Arenavej 1 kører flydende, og at ingen står alene med planlægning, opstart eller opfølgning."
-      },
-      {
-        heading: "Roller i trænerstaben",
-        bullets: [
-          "Head Coach / OC / DC: Overordnet retning, kampplan, angrebs- og forsvarskoordination samt koordinering med klub og trænere.",
-          "Assistant Head Coach: Støtter den daglige drift, træningsafvikling og indgår som fast backup og sparringspartner.",
-          "Positionstrænere (OL, QB/WR, WR/DB, assistenter): Ansvarlige for teknisk træning, feedback i indy/group og sikkerhed i egne grupper."
-        ]
-      },
-      {
-        heading: "Samarbejde og fremmøde",
-        bullets: [
-          "Opdatér altid fremmøde i Trænerkalenderen i god tid, så bemandingsstatus (GRØN / GUL / RØD) passer.",
-          "Aftal tydeligt, hvem der tager ansvarlig træner-rollen, hvis nøglepersoner har afbud."
-        ]
-      }
-    ]
-  },
-  {
-    id: "klubidentitet-vaerdier",
-    title: "Klubidentitet, Værdier & Adfærdskodeks",
+    id: "coach-handbook",
+    title: "Coach Handbook",
     category: "Klub",
-    summary: "More Than Football. One Family. One Team. One Community. Retningslinjer for kultur, fællesskab og træningsmiljø.",
+    summary: "Vores klub, kultur, syv kerneværdier og fælles rammer som trænerteam i Holbæk Red Devils.",
     url: "",
     updated: "Dec 2026",
     sections: [
       {
-        heading: "More Than Football",
-        body: "Vi bygger et miljø, hvor udvikling som menneske og holdkammerat vægter lige så højt som resultater på tavlen. Alle skal føle sig velkomne og trygge – uanset erfaring og niveau."
+        heading: "Hvem er vi? — Fællesskab før resultater",
+        body: "Holbæk Red Devils spiller 9-mands amerikansk tackle football under Dansk Amerikansk Fodbold Forbund. Vi bygger på en enkel overbevisning: Fællesskab før resultater. Vi vil gerne vinde og udvikle dygtige spillere, men aldrig på bekostning af trivsel, udvikling eller følelsen af at høre til."
       },
       {
-        heading: "One Family · One Team · One Community",
+        heading: "Vores syv kerneværdier",
         bullets: [
-          "One Family: Vi tager hånd om hinanden, taler ordentligt til hinanden og skaber en stærk kultur omkring klubben.",
-          "One Team: Vi arbejder sammen på tværs af enheder og positioner – angreb, forsvar og trænere er én samlet enhed.",
-          "One Community: Vi repræsenterer Holbæk Red Devils med stolthed både på Arenavej 1, til kampe og i det omkringliggende miljø."
+          "01. Fællesskab før resultater — Vi sætter holdet, sammenholdet og spillernes trivsel højere end kortsigtede resultater.",
+          "02. Plads til alle — Alle skal føle, at de hører til uanset erfaring, forudsætninger eller niveau.",
+          "03. Personlig udvikling — Fremskridt måles ikke kun i statistik, men i indsats, mod og læring.",
+          "04. Tryghed og sikkerhed — Fysisk, social og mental tryghed er grundlaget for alt, hvad vi laver.",
+          "05. Respekt og ansvar — Vi er rollemodeller og behandler spillere, trænere, modstandere, dommere og forældre ordentligt.",
+          "06. Engagement og ambitioner — Vi møder forberedt op og stiller krav til os selv, men vil altid vinde sammen.",
+          "07. Vi er én klub — Vi arbejder ikke i lukkede båse, men løfter i flok og deler viden på tværs."
         ]
       },
       {
-        heading: "Trænernes rolle i kulturen",
-        body: "Som trænere sætter vi standarden gennem ro, tydelighed, tålmodighed og god forberedelse ved hvert eneste træningspas."
+        heading: "Forventninger til klub og træner",
+        bullets: [
+          "Af klubben: Støtte og sparring i trænerteamet, tydelige rammer, mulighed for udvikling og kurser samt adgang til manualer og værktøjer.",
+          "Af dig: Mød forberedt og til tiden, giv besked i god tid ved forhindring, deltag aktivt på banen, prioritér sikkerhed og samarbejd loyalt."
+        ]
+      },
+      {
+        heading: "Træning, kampe og aldersgrupper",
+        bullets: [
+          "Træning tirsdag og torsdag: Fælles struktur med 20 min. Warm-up efterfulgt af INDY, atletisk udvikling, kontaktprogression og Team Period.",
+          "Aldersgrupper: Under 8 – Under 11 (introduktion og motorik), Under 12 – Under 15 (teknisk udvikling og spilforståelse), Under 16 – Under 19 (fordybelse og ansvar).",
+          "Kampe og forældre: Positiv coaching på sidelinjen, respekt for dommere og åben, varm dialog med forældre og nye spillere."
+        ]
       }
     ]
   },
   {
-    id: "standard-traeningsstruktur",
-    title: "Standard Træningsstruktur (Tirsdag & Torsdag)",
+    id: "traenerorganisation",
+    title: "Træner Organisation, Ansvarsområder & Samarbejde",
+    category: "Organisation",
+    summary: "Roller, ansvarsfordeling, fraværsrutine og samarbejde i Holbæk Red Devils' trænerstab.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "Formål og grundprincip",
+        body: "Alle trænere hjælper hinanden, men alle opgaver skal have en tydelig ansvarlig. Vi udvikler ikke kun spillere – vi udvikler også trænere og mennesker, så klubben ikke afhænger af én enkelt person."
+      },
+      {
+        heading: "Trænerstaben og ansvarsområder",
+        bullets: [
+          "Alexander — Head Coach, Offensive Coordinator, Defensive Coordinator & Defensive Line Coach: Overordnet sportslig retning, playcalling (offense/defense) og DL i samarbejde med Tobias.",
+          "Tobias — Assistant Head Coach, Offensive Line Coach & Defensive Line Coach: Støtter Head Coach i den daglige koordinering, leder OL (Inside/Outside Zone, Duo) og deler DL-ansvaret med Alexander.",
+          "Alessandro — Quarterback Coach & Wide Receiver Coach: Planlægger og gennemfører QB INDY og WR INDY samt timingen i kastespillet.",
+          "Saner — Running Back Coach, Linebacker Coach & Special Teams Coordinator: Ansvarlig for RB/LB-udvikling samt koordinering af alle Special Teams-enheder (Kickoff, Punt, PAT/FG).",
+          "Peter — Ungdomstræner under oplæring (WR & DB Coach): Fokus på ungdomsgruppen (U8–U15), grundlæggende færdigheder og trivsel i samarbejde med Casper.",
+          "Casper — Ungdomstræner under oplæring (WR & DB Coach): Fokus på ungdomsgruppen (U8–U15), grundlæggende færdigheder og trivsel i samarbejde med Peter."
+        ]
+      },
+      {
+        heading: "Fravær, sygdom og forhindringer",
+        bullets: [
+          "1. Giv besked hurtigst muligt i Messenger-chatten (Coach Room) ved sygdom eller forhindring.",
+          "2. Registrér samtidig dit fravær i Trænerkalenderen her på CoachHub.",
+          "3. Head Coach eller Assistant Head Coach omfordeler dagens træningsperioder til de øvrige trænere."
+        ]
+      },
+      {
+        heading: "Kampdage og evaluering",
+        bullets: [
+          "Alexander varetager som udgangspunkt playcalling på offense og defense (kan uddelegeres til Tobias efter aftale).",
+          "Positionstrænerne styrer sparring, udskiftninger og korrektioner for egne grupper på sidelinjen; Saner leder Special Teams.",
+          "Efter træning og kamp gennemføres en kort, konstruktiv evaluering i trænerteamet."
+        ]
+      }
+    ]
+  },
+  {
+    id: "traener-onboarding",
+    title: "Træner-Onboarding & Udviklingsplan",
+    category: "Organisation",
+    summary: "Introduktion, fem kernekompetencer, udviklingstrappe (Trin 1–5) og opstartstjekliste for nye trænere.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "Formål og grundprincipper",
+        body: "Alle nye trænere får en tryg og individuel introduktion uden faste tidsfrister. Ingen forventer, at du kan alt fra dag ét – det skal altid være trygt at stille spørgsmål og bede om sparring."
+      },
+      {
+        heading: "Trænerens fem kernekompetencer",
+        bullets: [
+          "A. Kultur & Rollemodel — Efterleve klubbens syv kerneværdier og skabe tryghed og tilhørsforhold.",
+          "B. Instruktion & Formidling — Give korte, tydelige instruktioner, demonstrere drills og give anerkendende feedback.",
+          "C. Football-faglighed — Forstå 9-mands regler, positions, assignments og grundteknik (blocking, ball carrying, passing, defense).",
+          "D. Gruppeledelse — Skabe struktur, fastholde opmærksomhed og inkludere alle niveauer på banen.",
+          "E. Sikkerhed & Ansvar — Arbejde med gradvis progression, følge DAFF-regler og reagere straks ved skader eller utryghed."
+        ]
+      },
+      {
+        heading: "Individuel udviklingstrappe (Trin 1–5)",
+        bullets: [
+          "Trin 1: Observation & Introduktion — Lær spillernes navne, klubbens værdier, rutiner og træningens opbygning.",
+          "Trin 2: Assisterende træner — Hjælp med at organisere drills, demonstrer simple teknikker og støt enkelte spillere.",
+          "Trin 3: Ansvar for enkelte drills — Planlæg og afvikl en drill eller periode og evaluér med din mentor.",
+          "Trin 4: Ansvar for gruppe / position — Planlæg træning for en positionsgruppe og styr udskiftninger/sparring til kamp.",
+          "Trin 5: Selvstændig træner — Varetag selvstændigt dit ansvarsområde til træning og kamp og oplær nye trænere."
+        ]
+      },
+      {
+        heading: "Opstartstjekliste for nye trænere",
+        bullets: [
+          "Børneattest, adgang til CoachHub, tilføjelse til Messenger (Coach Room) og gennemgang af afbudsproceduren.",
+          "Gennemlæsning af Coach Handbook og Træner Organisation & Ansvarsområder.",
+          "Indledende mentorsamtale, udlevering af materiale/udstyr og opfølgning efter 3–4 uger."
+        ]
+      }
+    ]
+  },
+  {
+    id: "practice-structure",
+    title: "Standard Practice Structure (Tirsdag & Torsdag)",
     category: "Træning",
-    summary: "Tidsplan og opbygning for 2-timers træningspas på Arenavej 1: opvarmning, indy, group og team.",
+    summary: "Fast 2-timers periodeplan (17:00–19:00), gruppeopdeling og træneransvar på banen.",
     url: "",
     updated: "Dec 2026",
     sections: [
       {
-        heading: "Rammer for træningspasset",
-        body: "Standardtræning kører tirsdag og torsdag kl. 18:30 – 20:30 på Arenavej 1, Holbæk. Trænerne møder ind i god tid, så udstyr, baner og plan er klar til start."
-      },
-      {
-        heading: "Typisk opbygning (2 timer)",
+        heading: "Grundprincipper på banen",
         bullets: [
-          "Opstart & opvarmning: Klargøring, mobilitet, aktivering og fodarbejde, så alle er varme og fokuserede.",
-          "Individual (Indy): Grundteknik, kropskontrol og positionsspecifikke øvelser i mindre grupper.",
-          "Group: Samspil i mindre enheder (f.eks. O-line/RB/QB/WR eller DB/LB/DL) med fokus på reads og timing.",
-          "Team: Helhedstræning, tempo, kommunikation og overførsel af koncept til spil."
+          "Én samlet klub: Vi starter samlet, træner i samme rytme og hjælper hinanden på tværs.",
+          "Ingen spildtid: Under opvarmningen (17:00–17:20) stiller trænerne hele træningens øvelser op med kegler og områder.",
+          "Both Sides of the Ball: Alle spillere træner både offense og defense i INDY (undtagen QB, som har 1-til-1 QB-træning under Defensive INDY).",
+          "Tre faste vandpauser á 5 minutter sikrer fokus, væske og hurtige skift."
         ]
       },
       {
-        heading: "Afslutning",
-        body: "Kort opsamling, oprydning af udstyr og fælles afrunding, så alle går fra banen med en klar takeaway."
+        heading: "Tidsplan og periodeoversigt (17:00–19:00)",
+        bullets: [
+          "17:00 – 17:20 (20 min.) | Period 01: Warm-up — Fælles opvarmning styret af QB / Team Captain; trænerne klargør banen.",
+          "17:20 – 17:40 (20 min.) | Period 02: Offensive INDY — Positionsspecifik teknik (OL: Tobias, RB: Saner, QB/WR: Alessandro, Peter & Casper).",
+          "17:40 – 17:45 (5 min.) | Vandpause og skift.",
+          "17:45 – 18:00 (15 min.) | Period 03: Athletic Development (Agility Circuit) — Fodarbejde, acceleration, opbremsning, retningsskift og balance.",
+          "18:00 – 18:20 (20 min.) | Period 04: Defensive INDY + 1-til-1 QB — DL (Alexander & Tobias), LB (Saner), DB/ungdom (Peter & Casper), 1-til-1 QB (Alessandro / HC).",
+          "18:20 – 18:25 (5 min.) | Vandpause og klargøring til kontakt.",
+          "18:25 – 18:40 (15 min.) | Period 05: Pursuit / Contact Fundamentals — Pursuit angles, tracking og sikker tacklingsprogression (Tackle Circus).",
+          "18:40 – 18:45 (5 min.) | Vandpause og samling.",
+          "18:45 – 19:00 (15 min.) | Period 06: Team Period / Scrimmage & Special Teams — Samspil på tværs af units frem til DONE kl. 19:00."
+        ]
+      },
+      {
+        heading: "De fire faste træningsgrupper",
+        bullets: [
+          "OL – DL (Linjegruppen): Skifter mellem Offensive Line (Tobias) og Defensive Line (Alexander & Tobias).",
+          "RB – LB (Box / Backfield): Skifter mellem Running Back (Saner) og Linebacker (Saner).",
+          "WR – DB (Perimeter-gruppen): Skifter mellem Wide Receiver (Alessandro, Peter & Casper) og Defensive Back (Peter & Casper).",
+          "QB & Special Teams: QB kører Offensive INDY og derefter 1-til-1 QB-træning; Special Teams koordineres af Saner."
+        ]
       }
     ]
   },
   {
-    id: "playbook-wristcoach",
-    title: "9-mands Playbook & Wristcoach Oversigt",
-    category: "Taktik",
-    summary: "Offensive formationer (Trey m.fl.), passing concepts (Dagger, Smash, Seam/Fade) og defensive fronts.",
+    id: "warm-up",
+    title: "Standard Procedure: Warm-Up",
+    category: "Træning",
+    summary: "Fælles 20-minutters opvarmningsprocedure (17:00–17:20) på 20-yards bane med alle 11 øvelser.",
     url: "",
     updated: "Dec 2026",
     sections: [
       {
-        heading: "9-mands system og sprog",
-        body: "Playbook og wristcoach er bygget til hurtig, entydig kommunikation på banen i 9-mands football, så både trænere og spillere kan eksekvere uden tvivl om assignment."
+        heading: "Opstilling og principper (17:00–17:20)",
+        body: "Gennemføres samlet for hele klubben på en 20 yards lang opvarmningsbane med markering ved 0, 10 og 20 yards. Øvelserne udføres kontrolleret i de første 10 yards efterfulgt af 10 yards sprint til 20-yards linjen. QB og/eller Team Captain leder øvelserne, mens trænerstaben støtter nye spillere og klargør banen."
       },
       {
-        heading: "Angreb: Formationer og kastekoncepter",
+        heading: "Fast rækkefølge og tidsplan (Øvelse 01–11)",
         bullets: [
-          "Formationer: Bl.a. Trey og tilhørende variationer med klar spacing og løbebalance.",
-          "Passing concepts: Bl.a. Dagger, Smash og Seam/Fade med tydelige høj/lav- eller indvendig/udvendig-reads.",
-          "Løbespil: Samspil mellem linjeblokke, pull/angles og backfield-timing."
+          "01. High Knee Stretch (17:00–17:02 · 2 min.) — Knæet roligt mod brystet i 10 yards + 10 yards sprint.",
+          "02. Backwards Hip Openers (17:02–17:04 · 2 min.) — Lav CB-stance, åbn/luk hoften 10 yards bagud og 10 yards tilbage.",
+          "03. Butt Kick Stretch (17:04–17:06 · 2 min.) — Hæl mod bagdel, let fremadhæng i hoften i 10 yards + 10 yards sprint.",
+          "04. Straight Leg Marches (17:06–17:08 · 2 min.) — Neutral ryg, strakt ben frem mod modsatte hånd i 10 yards + 10 yards sprint.",
+          "05. Lunge Stretch (17:08–17:10 · 2 min.) — Langt skridt frem, oprejst overkrop, stræk i hoftebøjer i 10 yards + 10 yards sprint.",
+          "06. Reverse Lunges (17:10–17:12 · 2 min.) — Kontrolleret skridt bagud, knæ over fod i 10 yards + 10 yards sprint.",
+          "07. Scoops (17:12–17:14 · 2 min.) — Hæl i jorden, hoftehængsel med neutral ryg i 10 yards + 10 yards sprint.",
+          "08. Bodyweight Squats (17:14–17:16 · 2 min.) — Hæle i jorden, kontrolleret dybde frem til 10 yards + 10 yards sprint.",
+          "09. Single Leg Toe Touches (17:16–17:17 · 1 min.) — På stedet: stå på ét ben, neutral ryg og parallel hofte.",
+          "10. Lateral Shuffles (17:17–17:18 · 1 min.) — Lav atletisk position, sideværts uden at krydse fødder i 10 yards + 10 yards sprint.",
+          "11. Get Off – Personal Stance (17:18–17:20 · 2 min.) — Opstilling i positionsgrupper (OL, DL, RB, LB, WR, DB, QB), skarp reaktion på startsignal."
         ]
       },
       {
-        heading: "Forsvar & wristcoach-brug",
+        heading: "Sikkerhed og tilpasning",
         bullets: [
-          "Defensive fronts: Tydelige opstillinger, gap-ansvar og dækningsprincipper mod både løb og kast.",
-          "Wristcoach: Bruges til hurtigt kald og overblik på sidelinjen – hold numre og kald opdateret, når nye spil tilføjes."
+          "Ingen tackling eller fuld kontakt under opvarmningen.",
+          "Tempo og bevægelsesudslag tilpasses den enkelte spiller, og nye spillere får tydelig demonstration og vejledning."
+        ]
+      }
+    ]
+  },
+  {
+    id: "youth-player-development",
+    title: "Youth Player Development (Under 8 – Under 15)",
+    category: "Træning",
+    summary: "Udviklingsmodel for ungdomsspillere: One Player – Both Sides of the Ball, fem udviklingssøjler og sikker kontaktprogression.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "Grundprincip: One Player – Both Sides of the Ball",
+        body: "Alle ungdomsspillere (U8–U15) træner både offense og defense i træningens INDY-perioder. Vi specialiserer ikke for tidligt – målet er komplette footballspillere med bred spilforståelse (eneste undtagelse er QB, der har 1-til-1 QB-træning under Defensive INDY)."
+      },
+      {
+        heading: "De fem udviklingssøjler",
+        bullets: [
+          "Søjle 01 | Offense: Stance, fodarbejde, ball security, gribeteknik, løb, basal blocking og kasteteknik (QB, RB, WR, OL).",
+          "Søjle 02 | Defense: Stance, bevægelse, retningsskift, pursuit angles, gradvis tackling, coverage og boldopmærksomhed (DL, LB, DB).",
+          "Søjle 03 | Athletic Development: Acceleration, opbremsning, retningsskift, balance, kropskontrol, koordination og kernestyrke.",
+          "Søjle 04 | Football IQ & Special Teams: Regler, downs/yards, basale formationer og Special Teams-roller (kickoff, punt, PAT).",
+          "Søjle 05 | Teamwork & Character: Respekt, kommunikation, mod til at prøve nyt og ansvar for fællesskabet."
+        ]
+      },
+      {
+        heading: "Tre udviklingsniveauer (ikke aldersbestemte)",
+        bullets: [
+          "Niveau 1 — Fundament: Korte instruktioner (<30 sek.), tydelig demonstration, legende elementer og fokus på tryghed og glæde.",
+          "Niveau 2 — Development: 1–2 coaching points ad gangen, afprøvning af flere positioner og sammenhæng mellem opgaver.",
+          "Niveau 3 — Game Application: Udførelse i højere tempo, åbne spørgsmål ('Hvad så du før snap?') og kommunikation på banen."
+        ]
+      },
+      {
+        heading: "Sikker progression for kontakt og tackling (4 trin)",
+        bullets: [
+          "Trin 1: Bevægelse, pursuit-vinkel, balance og korrekt hovedplacering uden fysisk kontakt.",
+          "Trin 2: Selve bevægelsen og grebet i roligt tempo/slowmotion.",
+          "Trin 3: Kontakt mod tackle-pude eller shield i trygge rammer.",
+          "Trin 4: Kontrolleret tackling mod medspiller, når teknik, parathed og DAFF-regler er opfyldt."
         ]
       }
     ]
   }
 ];
+```[cite: 1, 2, 3, 4, 5]
+
+### Sådan får du dem til at slå igennem
+
+* **Gem `seed-data.js` på GitHub:** Tryk **Commit changes**, og vent ca. 1 minut på, at GitHub Pages bygger den nye version.
+* **Hvis du bruger Supabase:** Tøm de gamle rækker i `documents`-tabellen i Supabase og genindlæs CoachHub som admin, så de seks nye dokumenter bliver indlæst fra `HRD_DEFAULT_DOCS`.
+* **Hvis du kører lokalt:** Slet `hrd_hub_docs_v1` i browserens `localStorage` og genindlæs siden.
+
+Når du har lagt det ind og genindlæst, kan du klikke **Læs dokument** på hvert af de seks dokumenter og se, om det passer til det, du vil have på siden. Sig endelig til, når du retter i nogen af filerne på Drevet senere, så opdaterer vi teksten på CoachHub derefter.
+
 
 
 window.HRD_SEED_TRAININGS = [

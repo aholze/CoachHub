@@ -9,11 +9,119 @@ window.HRD_DEFAULT_COACHES = [
 ];
 
 window.HRD_DEFAULT_DOCS = [
-  { id: "doc-025", code: "DOC-025", version: "v1.2", title: "Trænerorganisation, ansvarsområder og samarbejde", category: "Organisation", summary: "Rollefordeling for Head Coach, OC, DC, Assistant HC og positionstrænere i Holbæk Red Devils.", url: "", updated: "Dec 2026" },
-  { id: "doc-014", code: "DOC-014", version: "v1.0", title: "Klubidentitet, Værdier & Adfærdskodeks", category: "Klub", summary: "More Than Football. One Family. One Team. One Community. Retningslinjer for kultur, fællesskab og træningsmiljø.", url: "", updated: "Dec 2026" },
-  { id: "doc-018", code: "DOC-018", version: "v1.4", title: "Standard Træningsstruktur (Tirsdag & Torsdag)", category: "Træning", summary: "Tidsplan og opbygning for 2-timers træningspas på Arenavej 1: opvarmning, indy, group og team.", url: "", updated: "Dec 2026" },
-  { id: "doc-031", code: "DOC-031", version: "v2.0", title: "9-mands Playbook & Wristcoach Oversigt", category: "Taktik", summary: "Offensive formationer (Trey m.fl.), passing concepts (Dagger, Smash, Seam/Fade) og defensive fronts.", url: "", updated: "Dec 2026" }
+  {
+    id: "traenerorganisation",
+    title: "Trænerorganisation, ansvarsområder og samarbejde",
+    category: "Organisation",
+    summary: "Rollefordeling for Head Coach, OC, DC, Assistant HC og positionstrænere i Holbæk Red Devils.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "Formål og struktur",
+        body: "Klar ansvarsfordeling sikrer, at træningen på Arenavej 1 kører flydende, og at ingen står alene med planlægning, opstart eller opfølgning."
+      },
+      {
+        heading: "Roller i trænerstaben",
+        bullets: [
+          "Head Coach / OC / DC: Overordnet retning, kampplan, angrebs- og forsvarskoordination samt koordinering med klub og trænere.",
+          "Assistant Head Coach: Støtter den daglige drift, træningsafvikling og indgår som fast backup og sparringspartner.",
+          "Positionstrænere (OL, QB/WR, WR/DB, assistenter): Ansvarlige for teknisk træning, feedback i indy/group og sikkerhed i egne grupper."
+        ]
+      },
+      {
+        heading: "Samarbejde og fremmøde",
+        bullets: [
+          "Opdatér altid fremmøde i Trænerkalenderen i god tid, så bemandingsstatus (GRØN / GUL / RØD) passer.",
+          "Aftal tydeligt, hvem der tager ansvarlig træner-rollen, hvis nøglepersoner har afbud."
+        ]
+      }
+    ]
+  },
+  {
+    id: "klubidentitet-vaerdier",
+    title: "Klubidentitet, Værdier & Adfærdskodeks",
+    category: "Klub",
+    summary: "More Than Football. One Family. One Team. One Community. Retningslinjer for kultur, fællesskab og træningsmiljø.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "More Than Football",
+        body: "Vi bygger et miljø, hvor udvikling som menneske og holdkammerat vægter lige så højt som resultater på tavlen. Alle skal føle sig velkomne og trygge – uanset erfaring og niveau."
+      },
+      {
+        heading: "One Family · One Team · One Community",
+        bullets: [
+          "One Family: Vi tager hånd om hinanden, taler ordentligt til hinanden og skaber en stærk kultur omkring klubben.",
+          "One Team: Vi arbejder sammen på tværs af enheder og positioner – angreb, forsvar og trænere er én samlet enhed.",
+          "One Community: Vi repræsenterer Holbæk Red Devils med stolthed både på Arenavej 1, til kampe og i det omkringliggende miljø."
+        ]
+      },
+      {
+        heading: "Trænernes rolle i kulturen",
+        body: "Som trænere sætter vi standarden gennem ro, tydelighed, tålmodighed og god forberedelse ved hvert eneste træningspas."
+      }
+    ]
+  },
+  {
+    id: "standard-traeningsstruktur",
+    title: "Standard Træningsstruktur (Tirsdag & Torsdag)",
+    category: "Træning",
+    summary: "Tidsplan og opbygning for 2-timers træningspas på Arenavej 1: opvarmning, indy, group og team.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "Rammer for træningspasset",
+        body: "Standardtræning kører tirsdag og torsdag kl. 18:30 – 20:30 på Arenavej 1, Holbæk. Trænerne møder ind i god tid, så udstyr, baner og plan er klar til start."
+      },
+      {
+        heading: "Typisk opbygning (2 timer)",
+        bullets: [
+          "Opstart & opvarmning: Klargøring, mobilitet, aktivering og fodarbejde, så alle er varme og fokuserede.",
+          "Individual (Indy): Grundteknik, kropskontrol og positionsspecifikke øvelser i mindre grupper.",
+          "Group: Samspil i mindre enheder (f.eks. O-line/RB/QB/WR eller DB/LB/DL) med fokus på reads og timing.",
+          "Team: Helhedstræning, tempo, kommunikation og overførsel af koncept til spil."
+        ]
+      },
+      {
+        heading: "Afslutning",
+        body: "Kort opsamling, oprydning af udstyr og fælles afrunding, så alle går fra banen med en klar takeaway."
+      }
+    ]
+  },
+  {
+    id: "playbook-wristcoach",
+    title: "9-mands Playbook & Wristcoach Oversigt",
+    category: "Taktik",
+    summary: "Offensive formationer (Trey m.fl.), passing concepts (Dagger, Smash, Seam/Fade) og defensive fronts.",
+    url: "",
+    updated: "Dec 2026",
+    sections: [
+      {
+        heading: "9-mands system og sprog",
+        body: "Playbook og wristcoach er bygget til hurtig, entydig kommunikation på banen i 9-mands football, så både trænere og spillere kan eksekvere uden tvivl om assignment."
+      },
+      {
+        heading: "Angreb: Formationer og kastekoncepter",
+        bullets: [
+          "Formationer: Bl.a. Trey og tilhørende variationer med klar spacing og løbebalance.",
+          "Passing concepts: Bl.a. Dagger, Smash og Seam/Fade med tydelige høj/lav- eller indvendig/udvendig-reads.",
+          "Løbespil: Samspil mellem linjeblokke, pull/angles og backfield-timing."
+        ]
+      },
+      {
+        heading: "Forsvar & wristcoach-brug",
+        bullets: [
+          "Defensive fronts: Tydelige opstillinger, gap-ansvar og dækningsprincipper mod både løb og kast.",
+          "Wristcoach: Bruges til hurtigt kald og overblik på sidelinjen – hold numre og kald opdateret, når nye spil tilføjes."
+        ]
+      }
+    ]
+  }
 ];
+
 
 window.HRD_SEED_TRAININGS = [
   {
